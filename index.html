@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>MEGA STORE 360 — Safe Mode</title>
+<meta name="theme-color" content="#0b1220">
+<link rel="manifest" href='data:application/manifest+json,{"name":"MEGA STORE 360","short_name":"MS360","start_url":".","display":"standalone","background_color":"#0b1220","theme_color":"#0b1220"}'/>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{--gradA:#7c3aed;--gradB:#06b6d4}
+  html,body{height:100%} body{font-family:'Outfit',sans-serif;background:#0b1220;color:#e5e7eb}
+  .btn-grad{background:linear-gradient(135deg,var(--gradA),var(--gradB));}
+  .card{background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.06)}
+  .glass{backdrop-filter:blur(12px);background:rgba(255,255,255,.04)}
+  .field{background:#0f172a;border:1px solid rgba(255,255,255,.08)}
+  .chip{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+  .badge{background:#111827;border:1px solid #1f2937}
+  .tap{min-height:44px;min-width:44px}
+</style>
+</head>
+<body class="min-h-full">
+<header class="sticky top-0 z-50 glass border-b border-white/10">
+  <div class="max-w-7xl mx-auto px-4 py-3 flex items-center gap-3">
+    <div class="flex items-center gap-3">
+      <img class="w-10 h-10 rounded-xl ring-1 ring-white/10" src="https://placehold.co/96x96/0ea5e9/fff?text=🐾" alt="Logo">
+      <div>
+        <h1 class="text-lg md:text-2xl font-extrabold tracking-tight">MEGA STORE 360</h1>
+        <p class="text-[11px] md:text-xs text-white/60 -mt-1">Tecnología, Salud, Deporte, Moda, Asesorías y Vehículos</p>
+      </div>
+    </div>
+    <div class="flex-1"></div>
+    <div class="hidden md:flex items-center gap-2 w-[420px]">
+      <input id="search" type="search" inputmode="search" placeholder="Buscar productos…" class="tap field w-full rounded-xl px-4 py-2.5 outline-none focus:ring-2 focus:ring-cyan-500/50" />
+    </div>
+    <a target="_blank" href="http://www.youtube.com/@SABIDURIAANIMAL86" class="tap btn-grad text-white px-4 py-2 rounded-xl font-semibold">YouTube</a>
+    <button id="adminToggle" class="tap ml-2 px-3 py-2 rounded-xl chip">Admin</button>
+  </div>
+  <div class="px-4 pb-3 md:hidden"><input id="search_m" type="search" inputmode="search" placeholder="Buscar productos…" class="tap field w-full rounded-xl px-4 py-2.5"></div>
+</header>
+
+<section class="max-w-7xl mx-auto px-4 mt-4">
+  <div class="card rounded-2xl p-4 md:p-6 flex items-center gap-4">
+    <img src="https://images.unsplash.com/photo-1601758064138-4b1c1be0c8cd?q=80&w=1200&auto=format&fit=crop" alt="Perro y gato" class="w-24 h-24 md:w-40 md:h-40 rounded-2xl object-cover ring-1 ring-white/10">
+    <div>
+      <h2 class="text-2xl md:text-3xl font-extrabold leading-tight">Productos ganadores para <span class="text-cyan-400">cada categoría</span></h2>
+      <p class="text-white/70 mt-1">Lista para Amazon Afiliados. Administra todo desde el teléfono.</p>
+      <div class="mt-3 flex flex-wrap gap-2">
+        <span class="badge px-2.5 py-1 rounded-lg text-[11px]">Top búsquedas</span>
+        <span class="badge px-2.5 py-1 rounded-lg text-[11px]">Actualiza en vivo</span>
+        <span class="badge px-2.5 py-1 rounded-lg text-[11px]">Envíos rápidos</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-4 mt-4"><div id="cats" class="flex flex-wrap gap-2"></div></section>
+
+<main class="max-w-7xl mx-auto px-4 mt-3 mb-24">
+  <div id="grid" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
+</main>
+
+<section id="admin" class="hidden fixed inset-x-0 bottom-0 z-50 glass border-t border-white/10">
+  <div class="max-w-7xl mx-auto px-4 py-4">
+    <div class="flex items-center justify-between mb-3">
+      <h3 class="text-lg font-bold">Panel Admin</h3>
+      <div class="text-xs text-white/60">Escribe, edita o elimina en tu móvil</div>
+    </div>
+    <form id="form" class="grid md:grid-cols-5 gap-3">
+      <input class="tap field rounded-xl px-3 py-3" name="title" placeholder="Título" required />
+      <input class="tap field rounded-xl px-3 py-3" name="price" type="number" step="0.01" placeholder="Precio (opcional)" />
+      <input class="tap field rounded-xl px-3 py-3" name="category" placeholder="Categoría" required />
+      <input class="tap field rounded-xl px-3 py-3" name="image" placeholder="URL de imagen" required />
+      <input class="tap field rounded-xl px-3 py-3" name="amazon" placeholder="URL Amazon (con tag)" required />
+      <div class="md:col-span-5 flex gap-2">
+        <button class="tap btn-grad px-4 py-3 rounded-xl font-semibold" type="submit">Guardar</button>
+        <button id="resetForm" class="tap px-4 py-3 rounded-xl chip" type="button">Limpiar</button>
+      </div>
+      <input type="hidden" name="id" />
+    </form>
+  </div>
+</section>
+
+<footer class="border-t border-white/10">
+  <div class="max-w-7xl mx-auto px-4 py-6 text-xs text-white/60">
+    <p><strong>Amazon Afiliados:</strong> Como Asociado de Amazon, gano comisiones por compras calificadas.</p>
+    <p class="mt-2">© <span id="y"></span> MEGA STORE 360</p>
+  </div>
+</footer>
+
+<script>
+  // ===== MODO SEGURO: solo localStorage. SIN Firebase y SIN Service Worker =====
+  const AFF_TAG = "kaninosabioan-20";
+  const $ = s => document.querySelector(s);
+  const grid = $('#grid'), cats = $('#cats'), adminBar = $('#admin'), form = $('#form');
+  const y = $('#y'); y.textContent = new Date().getFullYear();
+  const searchBoxes = [$('#search'), $('#search_m')].filter(Boolean);
+  let STATE = { items: [], filtered: [], category: 'Todos', q: '' };
+
+  // 50 productos (6 categorías)
+  const DEFAULTS = [
+    // TECNOLOGÍA
+    {title:"Apple iPhone 15 Pro (128 GB)", price:1199, category:"Tecnología", image:"https://images.unsplash.com/photo-1696446702622-4c8a3f758f0a?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=iphone+15+pro&tag=${AFF_TAG}`},
+    {title:"Samsung Galaxy S24 Ultra", price:1299, category:"Tecnología", image:"https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=galaxy+s24+ultra&tag=${AFF_TAG}`},
+    {title:"Google Pixel 9", price:999, category:"Tecnología", image:"https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=pixel+9&tag=${AFF_TAG}`},
+    {title:"AirPods Pro (2da gen)", price:249, category:"Tecnología", image:"https://images.unsplash.com/photo-1585386959984-a41552231658?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=airpods+pro+2&tag=${AFF_TAG}`},
+    {title:"Sony WH-1000XM5", price:399, category:"Tecnología", image:"https://images.unsplash.com/photo-1518441317020-640c2de311b2?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=sony+wh-1000xm5&tag=${AFF_TAG}`},
+    {title:"Apple Watch Series 9", price:399, category:"Tecnología", image:"https://images.unsplash.com/photo-1516832972402-3d9d18d1e0f7?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=apple+watch+series+9&tag=${AFF_TAG}`},
+    {title:"Logitech MX Master 3S", price:119, category:"Tecnología", image:"https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=mx+master+3s&tag=${AFF_TAG}`},
+    {title:"Anker PowerCore 20000", price:59, category:"Tecnología", image:"https://images.unsplash.com/photo-1582719508461-905c673771fd?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=anker+powercore+20000&tag=${AFF_TAG}`},
+    // SALUD
+    {title:"Tensiómetro de Brazo Omron", price:59, category:"Salud", image:"https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=blood+pressure+monitor+omron&tag=${AFF_TAG}`},
+    {title:"Oxímetro de Pulso", price:19, category:"Salud", image:"https://images.unsplash.com/photo-1582719478250-84f6ff0a5d1a?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=pulse+oximeter&tag=${AFF_TAG}`},
+    {title:"Masajeador Cervical Shiatsu", price:45, category:"Salud", image:"https://images.unsplash.com/photo-1599058917212-d750089bc03f?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=shiatsu+neck+massager&tag=${AFF_TAG}`},
+    {title:"Báscula Inteligente Bluetooth", price:29, category:"Salud", image:"https://images.unsplash.com/photo-1607252650355-f7fd0460ccdb?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=smart+scale+bluetooth&tag=${AFF_TAG}`},
+    {title:"Faja Lumbar Ortopédica", price:25, category:"Salud", image:"https://images.unsplash.com/photo-1573883430508-28ec2a12d9b1?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=lumbar+support+belt&tag=${AFF_TAG}`},
+    {title:"Botella 1L con Marcadores", price:18, category:"Salud", image:"https://images.unsplash.com/photo-1517685352821-92cf88aee5a5?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=1l+water+bottle+time+marker&tag=${AFF_TAG}`},
+    {title:"Corrector de Postura", price:22, category:"Salud", image:"https://images.unsplash.com/photo-1584367369853-8b966cf2235f?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=posture+corrector&tag=${AFF_TAG}`},
+    {title:"Vitaminas Multivitamínicas", price:24, category:"Salud", image:"https://images.unsplash.com/photo-1519014816548-bf5fe059798b?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=multivitamin&tag=${AFF_TAG}`},
+    // DEPORTE
+    {title:"Mancuernas Ajustables (Par)", price:179, category:"Deporte", image:"https://images.unsplash.com/photo-1599058917212-38a6d1e449dd?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=adjustable+dumbbells&tag=${AFF_TAG}`},
+    {title:"Banda de Resistencia Set", price:29, category:"Deporte", image:"https://images.unsplash.com/photo-1587721357582-6e47f9b7b2b8?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=resistance+bands+set&tag=${AFF_TAG}`},
+    {title:"Esterilla de Yoga Antideslizante", price:25, category:"Deporte", image:"https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=yoga+mat+non+slip&tag=${AFF_TAG}`},
+    {title:"Comba de Velocidad", price:15, category:"Deporte", image:"https://images.unsplash.com/photo-1552674605-db6ffd4facb5?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=speed+jump+rope&tag=${AFF_TAG}`},
+    {title:"Rodillo de Espuma", price:19, category:"Deporte", image:"https://images.unsplash.com/photo-1583209814683-c023dd293cc6?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=foam+roller&tag=${AFF_TAG}`},
+    {title:"Barra de Dominadas Puerta", price:39, category:"Deporte", image:"https://images.unsplash.com/photo-1597074866923-e0d8da9b0f0a?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=pull+up+bar+doorway&tag=${AFF_TAG}`},
+    {title:"Bicicleta Estática Plegable", price:199, category:"Deporte", image:"https://images.unsplash.com/photo-1605296867424-35fc25c9212a?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=folding+exercise+bike&tag=${AFF_TAG}`},
+    {title:"Chaleco de Peso 20 lb", price:49, category:"Deporte", image:"https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=weighted+vest+20lb&tag=${AFF_TAG}`},
+    // MODA
+    {title:"Zapatillas Urbanas Unisex", price:79, category:"Moda", image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=sneakers+men&tag=${AFF_TAG}`},
+    {title:"Chaqueta Bomber Negra", price:59, category:"Moda", image:"https://images.unsplash.com/photo-1520975922071-a5704e91d4c7?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=bomber+jacket+men&tag=${AFF_TAG}`},
+    {title:"Gorra Trucker Clásica", price:15, category:"Moda", image:"https://images.unsplash.com/photo-1516826957135-700dedea698c?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=trucker+cap&tag=${AFF_TAG}`},
+    {title:"Mochila Minimalista 20L", price:39, category:"Moda", image:"https://images.unsplash.com/photo-1514477917009-389c76a86b68?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=minimalist+backpack&tag=${AFF_TAG}`},
+    {title:"Lentes de Sol Polarizados", price:29, category:"Moda", image:"https://images.unsplash.com/photo-1517256064527-09c73fc73e38?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=polarized+sunglasses&tag=${AFF_TAG}`},
+    {title:"Reloj Analógico Acero", price:89, category:"Moda", image:"https://images.unsplash.com/photo-1524805444758-089113d48a6d?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=mens+steel+watch&tag=${AFF_TAG}`},
+    {title:"Sudadera Premium Unisex", price:45, category:"Moda", image:"https://images.unsplash.com/photo-1520975960042-35ee3a6f3a01?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=premium+hoodie&tag=${AFF_TAG}`},
+    {title:"Cinturón de Cuero", price:25, category:"Moda", image:"https://images.unsplash.com/photo-1592878849127-08674e6a2f2a?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=leather+belt&tag=${AFF_TAG}`},
+    // ASESORÍAS
+    {title:"Hábitos Atómicos (Español)", price:16, category:"Asesorías", image:"https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=habitos+atomicos+libro&tag=${AFF_TAG}`},
+    {title:"Planner 2025 Productividad", price:19, category:"Asesorías", image:"https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=productivity+planner&tag=${AFF_TAG}`},
+    {title:"Finanzas Personales (guía)", price:22, category:"Asesorías", image:"https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=personal+finance+book&tag=${AFF_TAG}`},
+    {title:"Curso Online Excel Básico", price:29, category:"Asesorías", image:"https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=excel+course+online&tag=${AFF_TAG}`},
+    {title:"Marketing Digital 2025 (guía)", price:27, category:"Asesorías", image:"https://images.unsplash.com/photo-1557800636-894a64c1696f?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=digital+marketing+book&tag=${AFF_TAG}`},
+    {title:"Psicología de Ventas (libro)", price:21, category:"Asesorías", image:"https://images.unsplash.com/photo-1516979187457-637abb4f9353?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=sales+psychology+book&tag=${AFF_TAG}`},
+    {title:"Cuaderno de Ideas Creativas", price:12, category:"Asesorías", image:"https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=creative+notebook&tag=${AFF_TAG}`},
+    {title:"Mindset - Carol Dweck (ES)", price:15, category:"Asesorías", image:"https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=mindset+carol+dweck+spanish&tag=${AFF_TAG}`},
+    {title:"Micrófono USB Coaching", price:49, category:"Asesorías", image:"https://images.unsplash.com/photo-1516280440614-37939bbacd81?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=usb+microphone+podcast&tag=${AFF_TAG}`},
+    // VEHÍCULOS
+    {title:"Compresor de Aire 12V", price:39, category:"Vehículos", image:"https://images.unsplash.com/photo-1603380353726-c0942f7bf3f6?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=portable+tire+inflator&tag=${AFF_TAG}`},
+    {title:"Arrancador (Jump Starter)", price:79, category:"Vehículos", image:"https://images.unsplash.com/photo-1606164768525-e1b66f09c9f1?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=car+jump+starter&tag=${AFF_TAG}`},
+    {title:"Dash Cam 1080p", price:59, category:"Vehículos", image:"https://images.unsplash.com/photo-1515923162056-6b9fa1d5b9a4?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=dash+cam&tag=${AFF_TAG}`},
+    {title:"Aspiradora para Auto 12V", price:29, category:"Vehículos", image:"https://images.unsplash.com/photo-1604335399105-a0f3f3a4c28c?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=car+vacuum&tag=${AFF_TAG}`},
+    {title:"Soporte Móvil para Auto", price:17, category:"Vehículos", image:"https://images.unsplash.com/photo-1554254648-9d89d0fca8a9?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=car+phone+mount&tag=${AFF_TAG}`},
+    {title:"Cargador USB-C 45W Auto", price:22, category:"Vehículos", image:"https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=usb+c+car+charger+45w&tag=${AFF_TAG}`},
+    {title:"Organizador de Maletero", price:26, category:"Vehículos", image:"https://images.unsplash.com/photo-1518442784317-38b8b1ec30f0?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=trunk+organizer&tag=${AFF_TAG}`},
+    {title:"Cubre Asientos Impermeables", price:45, category:"Vehículos", image:"https://images.unsplash.com/photo-1520903922584-8f3d0d7f0f98?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=car+seat+covers+waterproof&tag=${AFF_TAG}`},
+    {title:"OBD2 Bluetooth", price:29, category:"Vehículos", image:"https://images.unsplash.com/photo-1487754180451-c456f719a1fc?q=80&w=1200&auto=format&fit=crop", amazon:`https://www.amazon.com/s?k=obd2+bluetooth+scanner&tag=${AFF_TAG}`}
+  ];
+
+  function cardHTML(p){
+    const price = p.price? new Intl.NumberFormat('es',{style:'currency',currency:'USD'}).format(p.price):'';
+    return `
+    <div class="rounded-2xl overflow-hidden card flex flex-col">
+      <div class="relative">
+        <img src="${p.image}" alt="${p.title}" class="w-full h-44 object-cover" loading="lazy">
+        <span class="absolute top-2 left-2 badge px-2 py-0.5 rounded text-[10px]">${p.category||'Otros'}</span>
+      </div>
+      <div class="p-4 flex-1 flex flex-col">
+        <h3 class="font-semibold leading-tight">${p.title}</h3>
+        <div class="text-sm text-white/70 mt-1">${price}</div>
+        <div class="mt-3 grid grid-cols-2 gap-2">
+          <a target="_blank" href="${p.amazon}" class="tap btn-grad text-center text-white font-semibold py-2 rounded-xl">Ver en Amazon</a>
+          <button data-id="${p.id||''}" class="tap edit px-3 py-2 rounded-xl chip">Editar</button>
+        </div>
+        <button data-id="${p.id||''}" class="tap del mt-2 px-3 py-2 rounded-xl chip">Borrar</button>
+      </div>
+    </div>`;
+  }
+
+  function renderCats(){
+    const set = new Set(['Todos', ...STATE.items.map(x=>x.category||'Otros')]);
+    cats.innerHTML='';
+    [...set].forEach(c=>{
+      const b=document.createElement('button');
+      b.className="tap chip px-3 py-2 rounded-xl text-sm hover:bg-white/10 "+(STATE.category===c?"ring-2 ring-cyan-500/40":"");
+      b.textContent=c;
+      b.onclick=()=>{ STATE.category=c; apply(); b.blur(); };
+      cats.appendChild(b);
+    });
+  }
+
+  function renderGrid(arr){
+    grid.innerHTML = arr.map(cardHTML).join('');
+    grid.querySelectorAll('.edit').forEach(b=> b.onclick=()=> startEdit(b.dataset.id));
+    grid.querySelectorAll('.del').forEach(b=> b.onclick=()=> removeItem(b.dataset.id));
+  }
+
+  function apply(){
+    const q=(STATE.q||'').toLowerCase();
+    const list=STATE.items.filter(p=>{
+      const passCat=STATE.category==='Todos'||(p.category||'').toLowerCase()===STATE.category.toLowerCase();
+      const passQ=!q||(p.title.toLowerCase().includes(q)||(p.category||'').toLowerCase().includes(q));
+      return passCat&&passQ;
+    });
+    renderCats(); renderGrid(list);
+  }
+
+  // Local store
+  function initLocal(){
+    const key='ms360_safe_v1';
+    if(!localStorage.getItem(key)){
+      const seeded=DEFAULTS.map((d,i)=>({id:String(Date.now()+i),...d}));
+      localStorage.setItem(key, JSON.stringify(seeded));
+    }
+    const load=()=> JSON.parse(localStorage.getItem(key)||'[]');
+    const save=arr=> localStorage.setItem(key, JSON.stringify(arr));
+    STATE.items=load(); apply();
+    window.store={
+      add:async d=>{const arr=load(); d.id=String(Date.now()); arr.push(d); save(arr); STATE.items=arr; apply();},
+      update:async(id,patch)=>{const arr=load(); const i=arr.findIndex(x=>x.id===id); if(i>-1){arr[i]={...arr[i],...patch}; save(arr); STATE.items=arr; apply();}},
+      del:async id=>{const arr=load().filter(x=>x.id!==id); save(arr); STATE.items=arr; apply();}
+    };
+  }
+
+  function startEdit(id){
+    const p=STATE.items.find(x=>x.id===id); if(!p) return;
+    form.title.value=p.title||''; form.price.value=p.price||''; form.category.value=p.category||'';
+    form.image.value=p.image||''; form.amazon.value=p.amazon||''; form.id.value=p.id||'';
+    adminBar.classList.remove('hidden');
+    window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+  }
+
+  async function addItem(data){ return window.store.add(data); }
+  async function updateItem(id,patch){ return window.store.update(id,patch); }
+  async function removeItem(id){ return window.store.del(id); }
+
+  // Admin PIN
+  document.getElementById('adminToggle').addEventListener('click', ()=>{
+    if(!adminBar.classList.contains('hidden')){ adminBar.classList.add('hidden'); return; }
+    const pin=prompt('PIN Admin (3600)'); if(pin==='3600'){ adminBar.classList.remove('hidden'); } else alert('PIN incorrecto');
+  });
+
+  // Buscar
+  function onSearch(v){ STATE.q = v||''; apply(); }
+  searchBoxes.forEach(inp=> inp && inp.addEventListener('input', e=>{
+    searchBoxes.forEach(x=>{ if(x && x!==inp) x.value=e.target.value; });
+    onSearch(e.target.value);
+  }));
+
+  // Envío form
+  form.addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    const fd=new FormData(form);
+    const data={ title:fd.get('title').trim(), price:fd.get('price')?Number(fd.get('price')):null,
+      category:fd.get('category').trim()||'Otros', image:fd.get('image').trim(), amazon:fd.get('amazon').trim() };
+    const id=fd.get('id'); if(id){ await updateItem(id,data);} else { await addItem(data); }
+    form.reset();
+  });
+  document.getElementById('resetForm').onclick=()=> form.reset();
+
+  // Lanzar
+  initLocal();
+</script>
+</body>
+</html>
